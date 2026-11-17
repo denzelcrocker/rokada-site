@@ -1,10 +1,12 @@
 import Link from 'next/link'
 
+import { RokadaHero } from '@/domains/showcase/RokadaHero'
 import { isRokada } from '@/shared/constants'
 import { Button } from '@/shared/ui/Button'
 import { Typography } from '@/shared/ui/Typography'
 
 export const HomeHero = () => {
+  if (isRokada) return <RokadaHero />
   return (
     <div
       className={`relative h-[650px] bg-cover bg-center md:h-[1100px] ${

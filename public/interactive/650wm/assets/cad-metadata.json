@@ -1,0 +1,126 @@
+{
+  "schema": "rokada.cad-line-segments.v1",
+  "classification": "Derived assembly for website illustration, not an original unified CAD drawing or fabrication drawing.",
+  "binary_file": "cad-lines.bin",
+  "binary_sha256": "be6a2f5e87c524f9d5028ecb7bdb337d3d6a6b8ffbd199084a614734bb29d236",
+  "binary_layout": "Little-endian Float32; x1,y1,z1,x2,y2,z2 per segment; Z=0",
+  "units": "mm",
+  "metres_per_unit": 0.001,
+  "coordinate_system": "Right-handed XY; complete enclosure centre at 0,0; +Y upward; Z=0.",
+  "curve_tolerance_mm": 0.15,
+  "bbox_mm": {
+    "min": [
+      -200,
+      -373.5,
+      0
+    ],
+    "max": [
+      200,
+      373.5,
+      0
+    ],
+    "size": [
+      400,
+      747,
+      0
+    ]
+  },
+  "segment_count": 8619,
+  "byte_length": 206856,
+  "full_facade": true,
+  "derived_assembly": true,
+  "documented_envelope_mm": {
+    "width": 400,
+    "height": 747,
+    "depth": 177.2
+  },
+  "nominal_dimensions_mm": {
+    "width": 400,
+    "height": 750,
+    "depth": 180
+  },
+  "sources": [
+    {
+      "file": "650WM Чертеж 3.DXF",
+      "sha256": "eeaa15d19b60859282449fdb67ee48c32734bc0ca146f38fb71768bd4a78c507",
+      "role": "Outer upper door and precise viewing aperture"
+    },
+    {
+      "file": "650WM Чертеж 1.DXF",
+      "sha256": "f0d8aa4d54ec6edb18d85ae9ea2a592a0e7ec8d05051a5416eeb9284af576940",
+      "role": "Visible inner control panel and microphone linework"
+    },
+    {
+      "file": "650WM Документация.pdf",
+      "page": 18,
+      "role": "Overall dimensions, lower battery compartment outline and visual lock position"
+    },
+    {
+      "file": "650WM Модель 1.png",
+      "role": "Visual confirmation of lower blank panel and lock arrangement"
+    }
+  ],
+  "assembly": {
+    "upper_panel_center_mm": [
+      0,
+      98.5,
+      0
+    ],
+    "upper_panel_size_mm": [
+      400,
+      550
+    ],
+    "lower_panel_size_mm": [
+      400,
+      197
+    ],
+    "seam_y_mm": -176.5,
+    "original_outer_panel_height_mm": 549.9964319132,
+    "explanation": "DXF3 source perimeter differs from 550 mm by 0.003568 mm; only perimeter replaced with documented full enclosure outline. All lettering and aperture preserve source scale.",
+    "clipping": "All DXF1 segments split at precise sampled DXF3 window intersections and retained only if midpoint inside aperture. Hidden frames and lettering removed.",
+    "lower_lock": {
+      "center_mm": [
+        171,
+        -275,
+        0
+      ],
+      "radius_mm": 9.8,
+      "status": "Approximate visual placement only; not dimensioned in manual."
+    }
+  },
+  "layers": [
+    {
+      "name": "upper-door",
+      "segment_start": 0,
+      "segment_count": 954,
+      "source": "DXF3, translated +98.5 mm along Y; perimeter replaced by overall envelope."
+    },
+    {
+      "name": "visible-controls",
+      "segment_start": 954,
+      "segment_count": 7596,
+      "source": "DXF1, translated +98.5 mm along Y, geometrically clipped to actual DXF3 aperture."
+    },
+    {
+      "name": "cabinet-outline",
+      "segment_start": 8550,
+      "segment_count": 5,
+      "source": "Overall 400 x 747 mm from manual p18; upper panel 550 mm from DXF; lower compartment 197 mm from p18."
+    },
+    {
+      "name": "lower-lock",
+      "segment_start": 8555,
+      "segment_count": 64,
+      "source": "Position estimated from manual p18 frontal drawing; X and approximate diameter matched to upper DXF lock / front render. Visual detail, not a machining dimension."
+    }
+  ],
+  "validation": {
+    "finite_coordinates": true,
+    "binary_size_matches_segments": true,
+    "window_closed": true,
+    "window_ccw_area_mm2": 96044.9547736666,
+    "inner_original_segments_retained": 7596,
+    "inner_original_segments_rejected": 192,
+    "preview": "../research/cad-assembled-preview.png"
+  }
+}

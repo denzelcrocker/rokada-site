@@ -1,0 +1,254 @@
+{
+  "zone-lines": {
+    "file": "zone-lines.bin",
+    "sourceMesh": 3,
+    "vertexCount": 2510,
+    "triangleCount": 3000,
+    "normalByteOffset": 30120,
+    "indexByteOffset": 60240,
+    "byteLength": 96240,
+    "bbox": [
+      [
+        -0.03170178085565567,
+        -0.07668822258710861,
+        0.11999999731779099
+      ],
+      [
+        0.1137208342552185,
+        -0.0012856005923822522,
+        0.11999999731779099
+      ]
+    ]
+  },
+  "panel-print": {
+    "file": "panel-print.bin",
+    "sourceMesh": 4,
+    "vertexCount": 41413,
+    "triangleCount": 45280,
+    "normalByteOffset": 496956,
+    "indexByteOffset": 993912,
+    "byteLength": 1537272,
+    "bbox": [
+      [
+        -0.13275498151779175,
+        -0.14348238706588745,
+        0.11986212432384491
+      ],
+      [
+        0.15132150053977966,
+        0.13483436405658722,
+        0.11999999731779099
+      ]
+    ]
+  },
+  "microphone": {
+    "file": "microphone.bin",
+    "sourceMesh": 5,
+    "vertexCount": 10085,
+    "triangleCount": 20000,
+    "normalByteOffset": 121020,
+    "indexByteOffset": 242040,
+    "byteLength": 482040,
+    "bbox": [
+      [
+        -0.09060001373291016,
+        0.09264164417982101,
+        0.07999999821186066
+      ],
+      [
+        -0.030437182635068893,
+        0.18423031270503998,
+        0.11500659584999084
+      ]
+    ]
+  },
+  "alarm-button": {
+    "file": "alarm-button.bin",
+    "sourceMesh": 6,
+    "vertexCount": 1278,
+    "triangleCount": 2500,
+    "normalByteOffset": 15336,
+    "indexByteOffset": 30672,
+    "byteLength": 60672,
+    "bbox": [
+      [
+        0.07125638425350189,
+        0.10627181828022003,
+        0.12300000339746475
+      ],
+      [
+        0.08570465445518494,
+        0.12073097378015518,
+        0.12600000202655792
+      ]
+    ]
+  },
+  "display": {
+    "file": "display.bin",
+    "sourceMesh": 7,
+    "vertexCount": 77,
+    "triangleCount": 76,
+    "normalByteOffset": 924,
+    "indexByteOffset": 1848,
+    "byteLength": 2760,
+    "bbox": [
+      [
+        0.005800003185868263,
+        0.10550248622894287,
+        0.11800000071525574
+      ],
+      [
+        0.04629999399185181,
+        0.12150245904922485,
+        0.11800000071525574
+      ]
+    ]
+  },
+  "indicators": {
+    "file": "indicators.bin",
+    "sourceMesh": 8,
+    "vertexCount": 3843,
+    "triangleCount": 7000,
+    "normalByteOffset": 46116,
+    "indexByteOffset": 92232,
+    "byteLength": 176232,
+    "bbox": [
+      [
+        -0.02808673121035099,
+        -0.07306935638189316,
+        0.1197001188993454
+      ],
+      [
+        0.11010704934597015,
+        0.12506075203418732,
+        0.1201055496931076
+      ]
+    ]
+  },
+  "cable-controls": {
+    "file": "cable-controls.bin",
+    "sourceMesh": 9,
+    "vertexCount": 32803,
+    "triangleCount": 65000,
+    "normalByteOffset": 393636,
+    "indexByteOffset": 787272,
+    "byteLength": 1567272,
+    "bbox": [
+      [
+        -0.13358205556869507,
+        -0.13428950309753418,
+        0.08214149624109268
+      ],
+      [
+        0.11630702018737793,
+        0.1214662715792656,
+        0.1500077098608017
+      ]
+    ]
+  },
+  "upper-cabinet": {
+    "file": "upper-cabinet.bin",
+    "sourceMesh": 10,
+    "vertexCount": 16115,
+    "triangleCount": 29999,
+    "normalByteOffset": 193380,
+    "indexByteOffset": 386760,
+    "byteLength": 746748,
+    "bbox": [
+      [
+        -0.20000000298023224,
+        -0.2750000059604645,
+        0.0
+      ],
+      [
+        0.20000000298023224,
+        0.2750000059604645,
+        0.18000000715255737
+      ]
+    ]
+  },
+  "mic-jack": {
+    "file": "mic-jack.bin",
+    "sourceMesh": 11,
+    "vertexCount": 2101,
+    "triangleCount": 4000,
+    "normalByteOffset": 25212,
+    "indexByteOffset": 50424,
+    "byteLength": 98424,
+    "bbox": [
+      [
+        -0.12999700009822845,
+        0.03097836673259735,
+        0.07999999821186066
+      ],
+      [
+        -0.11200213432312012,
+        0.04897725582122803,
+        0.10849999636411667
+      ]
+    ]
+  },
+  "door-print": {
+    "file": "door-print.bin",
+    "sourceMesh": 12,
+    "vertexCount": 14916,
+    "triangleCount": 15947,
+    "normalByteOffset": 178992,
+    "indexByteOffset": 357984,
+    "byteLength": 549348,
+    "bbox": [
+      [
+        0.03804967179894447,
+        0.08927784115076065,
+        0.019899927079677582
+      ],
+      [
+        0.17057345807552338,
+        0.12896114587783813,
+        0.019999999552965164
+      ]
+    ]
+  },
+  "lock": {
+    "file": "lock.bin",
+    "sourceMesh": 14,
+    "vertexCount": 5018,
+    "triangleCount": 9999,
+    "normalByteOffset": 60216,
+    "indexByteOffset": 120432,
+    "byteLength": 240420,
+    "bbox": [
+      [
+        0.07760685682296753,
+        -0.010998274199664593,
+        0.057169921696186066
+      ],
+      [
+        0.10899696499109268,
+        0.01086102519184351,
+        0.08404818922281265
+      ]
+    ]
+  },
+  "upper-door": {
+    "file": "upper-door.bin",
+    "sourceMesh": 17,
+    "vertexCount": 2384,
+    "triangleCount": 4772,
+    "normalByteOffset": 28608,
+    "indexByteOffset": 57216,
+    "byteLength": 114480,
+    "bbox": [
+      [
+        0.0,
+        -5.551115123125783e-17,
+        0.0
+      ],
+      [
+        0.4000000059604645,
+        0.5499964356422424,
+        0.019999999552965164
+      ]
+    ]
+  }
+}

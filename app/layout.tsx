@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
 
-import { Wix_Madefor_Text } from 'next/font/google'
+import './wix-madefor.css'
 
 import './globals.css'
 import { Footer } from '@/shared/components/Footer'
 import { Header } from '@/shared/components/Header'
 import { isRokada } from '@/shared/constants'
-
-const wixMadeforText = Wix_Madefor_Text({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-wix-madefor',
-  weight: ['400', '500'],
-})
 
 export const metadata: Metadata = {
   icons: {
@@ -32,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html className={`${wixMadeforText.variable} h-full antialiased`} lang='ru'>
+    <html className='wix-madefor h-full antialiased' lang='ru'>
       {isRokada && (
         <head>
           <style>{`:root { --primary-orange: #BB1E1C; }`}</style>

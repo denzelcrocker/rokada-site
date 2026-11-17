@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { ProductCard } from '@/domains/product/components/ProductCard'
 import { getProducts } from '@/shared/api'
+import { isRokada } from '@/shared/constants'
 import { Button } from '@/shared/ui/Button'
 import { Typography } from '@/shared/ui/Typography'
 
@@ -11,12 +12,12 @@ export const HomeCatalog = async () => {
 
   return (
     <div className='container'>
-      <div className='flex items-center justify-between gap-4'>
+      <div className='flex flex-wrap items-center justify-between gap-4'>
         <Typography className='text-primary-grey' tag='p' variant='h2'>
-          Выберите оптимальное решение
+          {isRokada ? 'Оборудование ROKADA' : 'Выберите оптимальное решение'}
         </Typography>
         <Link className='shrink-0' href='/catalog'>
-          <Button>Перейти в каталог</Button>
+          <Button>{isRokada ? 'Каталог продукции' : 'Перейти в каталог'}</Button>
         </Link>
       </div>
       <div className='mt-[32px] grid grid-cols-2 gap-[16px] lg:grid-cols-4'>

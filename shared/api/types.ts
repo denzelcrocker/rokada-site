@@ -105,6 +105,7 @@ export interface MapInstallation {
 }
 
 export interface ProductDetail {
+  catalogFolderId: number
   code: string
   content: ContentBlock[]
   description: string

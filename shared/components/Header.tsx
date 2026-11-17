@@ -37,22 +37,30 @@ export const LINKS = [
 export const Header = () => {
   const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isPhotoStage, setIsPhotoStage] = useState(true)
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 0)
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0)
+      setIsPhotoStage(window.scrollY < window.innerHeight * .66)
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
   }, [])
 
-  const isTransparentHero = pathname === '/' && !isScrolled
+  const isTransparentHero = pathname === '/' && (isRokada ? isPhotoStage : !isScrolled)
 
   return (
     <>
       <div
         className={cn(
           'fixed z-20 w-full py-[20px] transition-colors duration-200',
-          isScrolled ? 'bg-[#F7F7F766] backdrop-blur-[10px]' : 'bg-transparent',
+          isScrolled && !isTransparentHero ? 'bg-[#F7F7F766] backdrop-blur-[10px]' : 'bg-transparent',
         )}>
         <nav className='container flex items-center justify-between'>
           <Link href={'/'}>

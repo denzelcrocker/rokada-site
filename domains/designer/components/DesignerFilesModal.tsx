@@ -18,12 +18,13 @@ export function DesignerFilesModal({ files, onClose, title }: DesignerFilesModal
     <Modal
       className='bg-background w-full max-w-[560px] rounded-[16px] p-[32px]'
       onClose={onClose}
+      label={title}
       open={true}>
       <div className='mb-[24px] flex items-center justify-between gap-4'>
         <Typography className='text-primary-blue' tag='h3' variant='h3'>
           {title}
         </Typography>
-        <button className='shrink-0' onClick={onClose}>
+        <button type='button' aria-label='Закрыть' className='shrink-0' onClick={onClose}>
           <IconClose />
         </button>
       </div>

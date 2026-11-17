@@ -7,7 +7,8 @@ import { AskQuestionButton } from '@/domains/product/components/AskQuestionButto
 import { ProductCard } from '@/domains/product/components/ProductCard'
 import { ProductImageGallery } from '@/domains/product/components/ProductImageGallery'
 import { ProductTabs } from '@/domains/product/components/ProductTabs'
-import { getProduct } from '@/shared/api'
+import { getCatalogProduct, canonicalProductUrl } from '@/domains/product/getCatalogProduct'
+import { isRokada } from '@/shared/constants'
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
 import { Button } from '@/shared/ui/Button'
 import { CatalogSearchInput } from '@/shared/ui/CatalogSearchInput'
@@ -19,10 +20,11 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const product = await getProduct(id)
+  const product = await getCatalogProduct(id)
   return {
-    description: product?.description ?? 'Описание товара',
-    title: product?.name ?? 'Товар',
+    alternates: { canonical: canonicalProductUrl(product.id) },
+    description: product.description,
+    title: product.name,
   }
 }
 
@@ -32,20 +34,7 @@ export default async function ProductPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const product = await getProduct(id)
-
-  if (!product) {
-    return (
-      <div className='container'>
-        <Typography
-          className='text-primary-grey mt-[88px]'
-          tag='p'
-          variant='p1'>
-          Не удалось загрузить товар. Попробуйте позже.
-        </Typography>
-      </div>
-    )
-  }
+  const product = await getCatalogProduct(id)
 
   const images = product.images.map(img => ({
     ...img,
@@ -65,7 +54,7 @@ export default async function ProductPage({
             items={[
               { href: '/', label: 'Главная' },
               { href: '/catalog', label: 'Каталог' },
-              { href: '#', label: product.folderName },
+              { href: `/catalog/products/${product.catalogFolderId}`, label: product.folderName },
             ]}
           />
           <CatalogSearchInput />
@@ -92,6 +81,13 @@ export default async function ProductPage({
             </Typography>
 
             <AskQuestionButton className='mt-[32px]' />
+            {isRokada && product.id === 38 && (
+              <Link
+                className='text-primary-blue mt-5 inline-flex items-center gap-3 border-b border-current pb-1 text-sm'
+                href='/#rokada-650wm'>
+                ROKADA 650WM в 3D <span aria-hidden='true'>↗</span>
+              </Link>
+            )}
             {product.features.length > 0 && (
               <div className='mt-4 flex flex-wrap gap-4 md:mt-8'>
                 {product.features

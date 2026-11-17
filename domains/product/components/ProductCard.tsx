@@ -24,7 +24,7 @@ export const ProductCard = ({
         {mainImageUrl && (
           <Image
             alt={name ?? ''}
-            className='scale-75 object-cover transition-opacity duration-300 group-hover:opacity-0'
+            className='object-contain p-2 transition-opacity duration-300 group-hover:opacity-0'
             fill
             sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
             src={mainImageUrl}
@@ -33,7 +33,7 @@ export const ProductCard = ({
         {hoverImageUrl && (
           <Image
             alt={name ?? ''}
-            className='object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100'
+            className='object-contain p-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100'
             fill
             sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
             src={hoverImageUrl}
