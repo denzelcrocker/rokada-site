@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { ViewerHandle } from './DeviceViewer'
+
 import { DeviceViewer } from './DeviceViewer'
 import styles from './home-story.module.css'
 

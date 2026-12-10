@@ -23,7 +23,8 @@ export default async function DesignersPage() {
         />
       </div>
       <div className='mt-[32px] grid grid-cols-2 gap-4 md:mt-[100px] md:grid-cols-3 lg:grid-cols-4'>
-        {sections.map(section => (
+        {sections === null && <p className='col-span-full' role='alert'>Не удалось загрузить материалы поддержки. Попробуйте позже.</p>}
+        {sections?.map(section => (
           <DesignerCard
             files={section.files}
             imageUrl={`${process.env.API_URL}${section.imageUrl}`}

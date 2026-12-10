@@ -14,6 +14,7 @@ export function ConsultationModal({ onClose, open }: ConsultationModalProps) {
   return (
     <Modal
       className='bg-background flex w-full max-w-[360px] flex-row justify-center gap-32 rounded-[6px] p-4 lg:max-w-[1200px] lg:px-25 lg:py-16'
+      label='Заявка на консультацию'
       onClose={onClose}
       open={open}>
       <button

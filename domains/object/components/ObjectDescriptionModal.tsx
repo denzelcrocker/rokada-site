@@ -18,13 +18,14 @@ export function ObjectDescriptionModal({
   return (
     <Modal
       className='bg-background flex max-h-[85vh] w-full max-w-[560px] flex-col rounded-[16px] p-[32px]'
+      label={title}
       onClose={onClose}
       open={true}>
       <div className='mb-[24px] flex shrink-0 items-center justify-between gap-4'>
         <Typography className='text-primary-blue' tag='h3' variant='h3'>
           {title}
         </Typography>
-        <button className='shrink-0' onClick={onClose}>
+        <button aria-label='Закрыть' className='shrink-0' onClick={onClose}>
           <IconClose />
         </button>
       </div>

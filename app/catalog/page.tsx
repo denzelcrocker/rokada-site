@@ -10,8 +10,18 @@ import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
 import { CatalogSearchInput } from '@/shared/ui/CatalogSearchInput'
 import { Typography } from '@/shared/ui/Typography'
 
+import { CategoryCover } from './CategoryCover'
+
 export const metadata: Metadata = {
   title: 'Каталог',
+}
+
+const categoryCovers: Partial<Record<number, string>> = {
+  0: '/images/category-covers/all-angled-original.webp',
+  8: '/images/category-covers/rack-angled-original.webp',
+  9: '/images/category-covers/wall-angled-original.webp',
+  10: '/images/category-covers/speaker-angled-original.webp',
+  11: '/images/category-covers/ait-angled-original.webp',
 }
 
 export default async function CatalogPage() {
@@ -59,54 +69,83 @@ export default async function CatalogPage() {
           </Typography>
         ) : (
           <div className='mt-[64px] flex gap-2'>
-            <div className='hidden gap-2 md:flex'>
-              {catalog.children.map(category => (
-                <Link
-                  className='border-primary-blue group relative hidden h-[260px] flex-[1] cursor-pointer flex-col overflow-hidden rounded-[6px] border transition-all duration-500 hover:flex-[2] md:flex md:h-[480px]'
-                  href={'/catalog/products/' + category.id}
-                  key={category.id}>
-                  <div className='p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
-                    <Typography
-                      className='text-primary-black'
-                      tag='span'
-                      variant='h3'>
-                      {category.name}
-                    </Typography>
-                  </div>
-                  <Image
-                    alt={category.name}
-                    className='absolute -right-[40px] -bottom-[140px] min-h-[505px] min-w-[495px] object-contain'
-                    height={505}
-                    src={`${process.env.API_URL}${category.imageUrl}`}
-                    width={495}
-                  />
-                </Link>
-              ))}
+            <div className='hidden w-full gap-2 md:flex'>
+              {catalog.children.map(category => {
+                const cover = isRokada ? categoryCovers[category.id] : undefined
+
+                return (
+                  <Link
+                    className='border-primary-blue group relative hidden h-[260px] min-w-0 flex-[1] cursor-pointer flex-col overflow-hidden rounded-[6px] border transition-all duration-500 hover:flex-[2] md:flex md:h-[clamp(280px,calc((100vw_-_64px)_*_0.4126),480px)]'
+                    href={'/catalog/products/' + category.id}
+                    key={category.id}>
+                    <div
+                      className={
+                        cover
+                          ? 'relative z-10 p-4'
+                          : 'p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100'
+                      }>
+                      <Typography
+                        className={
+                          cover
+                            ? 'text-primary-black leading-[1.1] [overflow-wrap:anywhere] md:text-[clamp(12px,1.55vw,20px)]'
+                            : 'text-primary-black'
+                        }
+                        tag={cover ? 'h3' : 'span'}
+                        variant='h3'>
+                        {category.name}
+                      </Typography>
+                    </div>
+                    {cover ? (
+                      <CategoryCover id={category.id} src={cover} />
+                    ) : (
+                      <Image
+                        alt={category.name}
+                        className='absolute -right-[40px] -bottom-[140px] min-h-[505px] min-w-[495px] object-contain'
+                        height={505}
+                        src={`${process.env.API_URL}${category.imageUrl}`}
+                        width={495}
+                      />
+                    )}
+                  </Link>
+                )
+              })}
             </div>
 
-            <div className='grid grid-cols-2 gap-2 md:hidden'>
-              {catalog.children.map(category => (
-                <Link
-                  className='border-primary-blue group relative flex h-[263px] cursor-pointer flex-col overflow-hidden rounded-[6px] border transition-all duration-500 md:hidden'
-                  href={'/catalog/products/' + category.id}
-                  key={category.id}>
-                  <div className='p-2'>
-                    <Typography
-                      className='text-primary-black'
-                      tag='span'
-                      variant='h3'>
-                      {category.name}
-                    </Typography>
-                  </div>
-                  <Image
-                    alt={category.name}
-                    className='absolute right-0 -bottom-[90px] left-0 min-h-[230px] min-w-[241px] object-contain'
-                    height={230}
-                    src={`${process.env.API_URL}${category.imageUrl}`}
-                    width={241}
-                  />
-                </Link>
-              ))}
+            <div className='grid w-full grid-cols-2 gap-2 md:hidden'>
+              {catalog.children.map(category => {
+                const cover = isRokada ? categoryCovers[category.id] : undefined
+
+                return (
+                  <Link
+                    className='border-primary-blue group relative flex h-[max(263px,calc((100vw_-_40px)_*_0.625))] cursor-pointer flex-col overflow-hidden rounded-[6px] border transition-all duration-500 md:hidden'
+                    href={'/catalog/products/' + category.id}
+                    key={category.id}>
+                    <div className={cover ? 'relative z-10 p-2' : 'p-2'}>
+                      <Typography
+                        className={
+                          cover
+                            ? 'text-primary-black text-[16px] leading-[1.1] [overflow-wrap:anywhere]'
+                            : 'text-primary-black'
+                        }
+                        tag={cover ? 'h3' : 'span'}
+                        variant='h3'>
+                        {category.name}
+                      </Typography>
+                    </div>
+                    {cover ? (
+                      <CategoryCover id={category.id} src={cover} />
+                    ) : (
+                      <Image
+                        alt={category.name}
+                        className='absolute right-0 -bottom-[90px] left-0 min-h-[230px] min-w-[241px] object-contain'
+                        height={230}
+                        src={`${process.env.API_URL}${category.imageUrl}`}
+                        width={241}
+                      />
+                    )}
+                  </Link>
+                )
+              })}
             </div>
           </div>
         )}

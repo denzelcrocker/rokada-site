@@ -1,12 +1,12 @@
 import { Typography } from '@/shared/ui/Typography'
 
 interface StepCardProps {
+  description: string
   step: string
   title: string
-  description: string
 }
 
-export const StepCard = ({ step, title, description }: StepCardProps) => {
+export const StepCard = ({ description, step, title }: StepCardProps) => {
   return (
     <div className='bg-secondary-card rounded-[6px] p-[24px]'>
       <Typography className='text-primary-orange' tag='p' variant='p1'>

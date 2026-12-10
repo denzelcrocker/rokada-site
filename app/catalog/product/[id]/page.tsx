@@ -7,7 +7,7 @@ import { AskQuestionButton } from '@/domains/product/components/AskQuestionButto
 import { ProductCard } from '@/domains/product/components/ProductCard'
 import { ProductImageGallery } from '@/domains/product/components/ProductImageGallery'
 import { ProductTabs } from '@/domains/product/components/ProductTabs'
-import { getCatalogProduct, canonicalProductUrl } from '@/domains/product/getCatalogProduct'
+import { canonicalProductUrl, getCatalogProduct } from '@/domains/product/getCatalogProduct'
 import { isRokada } from '@/shared/constants'
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs'
 import { Button } from '@/shared/ui/Button'

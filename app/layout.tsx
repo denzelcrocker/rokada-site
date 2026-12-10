@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 
 import './wix-madefor.css'
-
 import './globals.css'
 import { Footer } from '@/shared/components/Footer'
 import { Header } from '@/shared/components/Header'
 import { isRokada } from '@/shared/constants'
 
 export const metadata: Metadata = {
+  description: isRokada
+    ? 'Оборудование ROKADA для систем оповещения, громкой связи и музыкальной трансляции.'
+    : 'Адресные и неадресные системы пожарной сигнализации СИГНУМ.',
   icons: {
     icon: isRokada ? '/favicon-rokada.ico' : '/favicon.ico',
   },
@@ -15,9 +17,6 @@ export const metadata: Metadata = {
     default: isRokada ? 'РОКАДА НН' : 'СИГНУМ НН',
     template: isRokada ? '%s | РОКАДА НН' : '%s | СИГНУМ НН',
   },
-  description: isRokada
-    ? 'Оборудование ROKADA для систем оповещения, громкой связи и музыкальной трансляции.'
-    : 'Адресные и неадресные системы пожарной сигнализации СИГНУМ.',
 }
 
 export default function RootLayout({

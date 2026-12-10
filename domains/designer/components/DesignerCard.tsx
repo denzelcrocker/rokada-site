@@ -37,10 +37,10 @@ export function DesignerCard({ files, imageUrl, title }: DesignerCardProps) {
       </Typography>
     </>
   )
-  if (direct) return <Link href={direct.href} className={tile}>{content}</Link>
+  if (direct) return <Link className={tile} href={direct.href}>{content}</Link>
   return (
     <>
-      <button type='button' aria-haspopup='dialog' className={tile} onClick={() => setOpen(true)}>{content}</button>
+      <button aria-haspopup='dialog' className={tile} onClick={() => setOpen(true)} type='button'>{content}</button>
       {open && (
         <DesignerFilesModal
           files={files}

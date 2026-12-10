@@ -6,7 +6,11 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  perfectionist.configs['recommended-natural'],
+  {
+    ...perfectionist.configs['recommended-natural'],
+    // Keep procedural WebGL initialization order; these are style-only rules.
+    files: ['**/*.{ts,tsx,mts,mjs}'],
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -14,6 +18,8 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // Bundled third-party Three.js sources are not application code.
+    'public/interactive/**/vendor/**',
   ]),
 ])
 

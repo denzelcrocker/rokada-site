@@ -33,12 +33,12 @@ export function ObjectList() {
     error,
     loading,
   } = useFetch(
-    () =>
+    signal =>
       getInstallations({
         areaFilters,
         folderId: ROOT_FOLDER_ID,
         types,
-      }),
+      }, signal),
     [searchParams.toString()],
   )
   const [mobilePanel, setMobilePanel] = useState<
@@ -119,7 +119,8 @@ export function ObjectList() {
           </Typography>
         ) : (
           <div className='mt-[20px] grid grid-cols-1 gap-1 md:mt-[40px] md:grid-cols-2 md:gap-4'>
-            {installations!.map(installation => (
+            {installations?.length === 0 && <p className='col-span-full' role='status'>По выбранным условиям проекты не найдены.</p>}
+            {installations?.map(installation => (
               <ObjectCard installation={installation} key={installation.id} />
             ))}
           </div>

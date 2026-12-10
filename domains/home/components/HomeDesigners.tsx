@@ -7,7 +7,7 @@ import { Button } from '@/shared/ui/Button'
 import { Typography } from '@/shared/ui/Typography'
 
 interface HomeDesignersProps {
-  sections: DesignerSection[]
+  sections: DesignerSection[] | null
 }
 
 export const HomeDesigners = ({ sections }: HomeDesignersProps) => {
@@ -22,7 +22,8 @@ export const HomeDesigners = ({ sections }: HomeDesignersProps) => {
         </Link>
       </div>
       <div className='mt-[16px] grid grid-cols-2 gap-4 md:mt-[32px] md:grid-cols-3 lg:grid-cols-4'>
-        {sections.filter(s => s.files.length || /^(каталог|.*ремонт.*)$/i.test(s.name.trim())).slice(0, 4).map(section => (
+        {sections === null && <p className='col-span-full' role='alert'>Не удалось загрузить материалы поддержки. Попробуйте позже.</p>}
+        {sections?.filter(s => s.files.length || /^(каталог|.*ремонт.*)$/i.test(s.name.trim())).slice(0, 4).map(section => (
           <DesignerCard
             files={section.files}
             imageUrl={`${process.env.API_URL}${section.imageUrl}`}

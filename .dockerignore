@@ -2,7 +2,7 @@
 .next
 node_modules
 out
-.env*.local
+.env*
 .DS_Store
 *.tsbuildinfo
 .vscode

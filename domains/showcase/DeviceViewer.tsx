@@ -12,12 +12,12 @@ export interface ViewerHandle {
   spin: () => void
 }
 
+type ViewerElement = HTMLElement & ViewerHandle
+
 interface ViewerState {
   doorOpen: boolean
   drawing: boolean
 }
-
-type ViewerElement = HTMLElement & ViewerHandle
 
 let scriptPromise: Promise<void> | undefined
 
@@ -42,12 +42,12 @@ function loadViewer() {
 
 export const DeviceViewer = forwardRef<ViewerHandle, {
   className?: string
-  mode?: 'hero' | 'story' | 'home'
+  mode?: 'hero' | 'home' | 'story'
   onChange?: (state: ViewerState) => void
   onReady?: () => void
 }>(function DeviceViewer({ className = '', mode = 'hero', onChange, onReady }, ref) {
   const host = useRef<HTMLDivElement>(null)
-  const element = useRef<ViewerElement | null>(null)
+  const element = useRef<null | ViewerElement>(null)
   const stateCallback = useRef(onChange)
   const readyCallback = useRef(onReady)
   const savedProgress = useRef(0)
@@ -64,7 +64,7 @@ export const DeviceViewer = forwardRef<ViewerHandle, {
 
   useEffect(() => {
     let disposed = false
-    let node: ViewerElement | undefined
+    let node: undefined | ViewerElement
     const onReady = () => { if (!disposed) { element.current?.setProgress(savedProgress.current); setReady(true); readyCallback.current?.() } }
     const onState = (event: Event) => {
       stateCallback.current?.((event as CustomEvent<ViewerState>).detail)

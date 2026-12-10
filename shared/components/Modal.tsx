@@ -1,20 +1,21 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
+import { type ReactNode, useEffect, useEffectEvent, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
 import { cn } from '../lib/cn'
 
 interface ModalProps {
-  open: boolean
-  onClose: () => void
   children: ReactNode
   className?: string
   label?: string
+  onClose: () => void
+  open: boolean
 }
 
-export function Modal({ open, onClose, children, className, label }: ModalProps) {
+export function Modal({ children, className, label, onClose, open }: ModalProps) {
   const panel = useRef<HTMLDivElement>(null)
+  const close = useEffectEvent(onClose)
   useEffect(() => {
     if (!open) return
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -23,34 +24,42 @@ export function Modal({ open, onClose, children, className, label }: ModalProps)
       'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
     ) ?? []).filter(el => el.getClientRects().length > 0)
     document.body.style.overflow = 'hidden'
-    if (label) focusable()[0]?.focus({ preventScroll: true })
+    const focusFirst = () => (focusable()[0] ?? panel.current)?.focus({ preventScroll: true })
+    focusFirst()
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose() }
-      if (label && e.key === 'Tab') {
+      if (e.key === 'Escape') { e.preventDefault(); close() }
+      if (e.key === 'Tab') {
         const items = focusable()
         const first = items[0], last = items.at(-1)
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+        if (!first) { e.preventDefault(); panel.current?.focus() }
+        else if (!panel.current?.contains(document.activeElement)) { e.preventDefault(); first.focus() }
+        else if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { e.preventDefault(); last?.focus() }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
       }
     }
-    document.addEventListener('keydown', handleKey)
-    return () => {
-      document.body.style.overflow = overflow
-      if (label && previous?.isConnected) previous.focus({ preventScroll: true })
-      document.removeEventListener('keydown', handleKey)
+    const handleFocus = (e: FocusEvent) => {
+      if (!panel.current?.contains(e.target as Node)) focusFirst()
     }
-  }, [open, onClose, label])
+    document.addEventListener('keydown', handleKey)
+    document.addEventListener('focusin', handleFocus)
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      document.removeEventListener('focusin', handleFocus)
+      document.body.style.overflow = overflow
+      if (previous?.isConnected) previous.focus({ preventScroll: true })
+    }
+  }, [open])
 
   if (!open || typeof document === 'undefined') return null
 
   return createPortal(
     <div
-      aria-label={label}
+      aria-label={label ?? 'Диалог'}
       aria-modal='true'
       className='fixed inset-0 z-50 flex items-center justify-center p-4'
       role='dialog'>
       <div className='absolute inset-0 bg-black/40' onClick={onClose} />
-      <div ref={panel} className={cn('relative', className)}>{children}</div>
+      <div className={cn('relative', className)} ref={panel} tabIndex={-1}>{children}</div>
     </div>,
     document.body,
   )

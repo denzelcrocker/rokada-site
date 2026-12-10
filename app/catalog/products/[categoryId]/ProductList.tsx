@@ -12,9 +12,10 @@ import { ProductFilters } from './ProductFilters'
 
 interface ProductListProps {
   categoryId: string
+  categoryName: string
 }
 
-export function ProductList({ categoryId }: ProductListProps) {
+export function ProductList({ categoryId, categoryName }: ProductListProps) {
   const searchParams = useSearchParams()
 
   const deviceTypeIds = searchParams.getAll('deviceTypeIds').map(Number)
@@ -30,19 +31,15 @@ export function ProductList({ categoryId }: ProductListProps) {
     error,
     loading,
   } = useFetch(
-    () =>
+    signal =>
       getProducts({
         deviceTypeIds,
         folderId: categoryId === '0' ? undefined : categoryId,
         search,
         sort,
-      }),
+      }, signal),
     [categoryId, searchParams.toString()],
   )
-  const categoryName =
-    categoryId === '0'
-      ? 'Все товары'
-      : (products?.[0]?.folderName ?? 'Все товары')
 
   const [mobilePanel, setMobilePanel] = useState<'deviceTypes' | 'sort' | null>(
     null,
@@ -124,7 +121,8 @@ export function ProductList({ categoryId }: ProductListProps) {
           </Typography>
         ) : (
           <div className='mt-[20px] grid grid-cols-2 gap-1 sm:grid-cols-3 md:mt-[40px] md:gap-2 lg:grid-cols-4'>
-            {products!.map(product => (
+            {products?.length === 0 && <p className='col-span-full' role='status'>По выбранным условиям товары не найдены.</p>}
+            {products?.map(product => (
               <ProductCard
                 hoverImageUrl={
                   product.hoverImageUrl

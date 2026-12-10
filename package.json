@@ -8,13 +8,18 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:shared": "node scripts/check-shared.mjs",
+    "test:dependencies": "node scripts/smoke-dependencies.mjs",
+    "test:standalone": "node scripts/smoke-standalone.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
     "d3-geo": "^3.1.1",
     "lucide-react": "^1.24.0",
-    "next": "16.2.4",
+    "next": "16.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
@@ -24,21 +29,30 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
     "@types/d3-geo": "^3.1.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-simple-maps": "^3.0.6",
+    "@vitejs/plugin-react": "5.0.4",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.4.5",
     "eslint-plugin-perfectionist": "^5.9.0",
+    "jsdom": "26.1.0",
+    "node-addon-api": "8.9.2",
+    "node-gyp": "12.4.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "4.0.18"
   },
+  "packageManager": "pnpm@10.32.0",
   "engines": {
     "node": ">=22"
-  },
-  "packageManager": "pnpm@11.25.0"
+  }
 }

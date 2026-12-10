@@ -1,12 +1,17 @@
-FROM node:22-alpine AS deps
+FROM node:22-alpine3.25 AS deps
 WORKDIR /app
+RUN apk add --no-cache build-base python3 pkgconf vips-dev vips-heif libheif-aom
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
+COPY scripts/build-sharp.mjs scripts/smoke-dependencies.mjs ./scripts/
+RUN node scripts/build-sharp.mjs && node scripts/smoke-dependencies.mjs
 
-FROM node:22-alpine AS builder
+FROM node:22-alpine3.25 AS builder
 WORKDIR /app
+RUN apk add --no-cache vips-cpp vips-heif libheif-aom
 RUN corepack enable
+ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG API_URL
 ARG NEXT_PUBLIC_API_URL
@@ -22,11 +27,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN test -n "$API_URL" && test -n "$NEXT_PUBLIC_API_URL" && test -n "$ROOT_ID" && test -n "$NEXT_PUBLIC_ROOT_ID" && pnpm build
 
-FROM node:22-alpine AS runner
+FROM node:22-alpine3.25 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+RUN apk add --no-cache vips-cpp vips-heif libheif-aom && addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

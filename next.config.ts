@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
-  poweredByHeader: false,
   images: {
     remotePatterns: [
       {
@@ -17,6 +15,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  output: 'standalone',
+  outputFileTracingIncludes: {
+    '/*': ['node_modules/.pnpm/sharp@*/node_modules/sharp/src/build/Release/*.node'],
+  },
+  poweredByHeader: false,
 }
 
 export default nextConfig
